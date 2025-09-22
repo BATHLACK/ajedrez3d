@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Ajedrez completo con piezas</title>
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+</head>
+<body>
+  <a-scene background="color: #5a0f0f">
+    
+    <!-- Cámara -->
+    <a-entity position="0 8 10" rotation="-35 0 0">
+      <a-camera></a-camera>
+    </a-entity>
+
+    <!-- Luces -->
+    <a-entity light="type: ambient; intensity: 0.6"></a-entity>
+    <a-entity light="type: directional; intensity: 0.8" position="4 8 4"></a-entity>
+
+    <!-- Tablero -->
+    <a-entity id="tablero"></a-entity>
+
+    <!-- Piezas -->
+    <a-entity id="piezas"></a-entity>
+
+    <script>
+      const tablero = document.getElementById("tablero");
+      const piezas = document.getElementById("piezas");
+      const size = 8;
+      const startX = -3.5;
+      const startZ = -3.5;
+
+      // Generar tablero
+      for (let fila = 0; fila < size; fila++) {
+        for (let col = 0; col < size; col++) {
+          const esBlanca = (fila + col) % 2 === 0;
+          const color = esBlanca ? "#f0d9b5" : "#b58863";
+
+          const casilla = document.createElement("a-box");
+          casilla.setAttribute("color", color);
+          casilla.setAttribute("width", "1");
+          casilla.setAttribute("height", "0.05");
+          casilla.setAttribute("depth", "1");
+          casilla.setAttribute("position", `${startX + col} 0 ${startZ + fila}`);
+          tablero.appendChild(casilla);
+        }
+      }
+
+      // Función para crear piezas
+      function crearPieza(tipo, color, x, z) {
+        let pieza;
+
+        if (tipo === "peon") {
+          pieza = document.createElement("a-cylinder");
+          pieza.setAttribute("radius", "0.3");
+          pieza.setAttribute("height", "0.6");
+        } else if (tipo === "torre") {
+          pieza = document.createElement("a-box");
+          pieza.setAttribute("width", "0.5");
+          pieza.setAttribute("depth", "0.5");
+          pieza.setAttribute("height", "0.8");
+        } else if (tipo === "caballo") {
+          pieza = document.createElement("a-cone");
+          pieza.setAttribute("radius-bottom", "0.3");
+          pieza.setAttribute("radius-top", "0.1");
+          pieza.setAttribute("height", "0.8");
+        } else if (tipo === "alfil") {
+          pieza = document.createElement("a-sphere");
+          pieza.setAttribute("radius", "0.35");
+        } else if (tipo === "reina") {
+          pieza = document.createElement("a-dodecahedron");
+          pieza.setAttribute("radius", "0.4");
+        } else if (tipo === "rey") {
+          pieza = document.createElement("a-octahedron");
+          pieza.setAttribute("radius", "0.45");
+        }
+
+        pieza.setAttribute("color", color);
+        pieza.setAttribute("position", `${x} 0.35 ${z}`);
+        piezas.appendChild(pieza);
+      }
+
+      // Colocar piezas en posiciones iniciales
+      const blancas = "#fff";
+      const negras = "#111";
+
+      for (let i = 0; i < 8; i++) {
+        // Peones
+        crearPieza("peon", blancas, startX + i, startZ + 6);
+        crearPieza("peon", negras, startX + i, startZ + 1);
+      }
+
+      // Torres
+      crearPieza("torre", blancas, startX + 0, startZ + 7);
+      crearPieza("torre", blancas, startX + 7, startZ + 7);
+      crearPieza("torre", negras, startX + 0, startZ + 0);
+      crearPieza("torre", negras, startX + 7, startZ + 0);
+
+      // Caballos
+      crearPieza("caballo", blancas, startX + 1, startZ + 7);
+      crearPieza("caballo", blancas, startX + 6, startZ + 7);
+      crearPieza("caballo", negras, startX + 1, startZ + 0);
+      crearPieza("caballo", negras, startX + 6, startZ + 0);
+
+      // Alfiles
+      crearPieza("alfil", blancas, startX + 2, startZ + 7);
+      crearPieza("alfil", blancas, startX + 5, startZ + 7);
+      crearPieza("alfil", negras, startX + 2, startZ + 0);
+      crearPieza("alfil", negras, startX + 5, startZ + 0);
+
+      // Reina y Rey
+      crearPieza("reina", blancas, startX + 3, startZ + 7);
+      crearPieza("rey", blancas, startX + 4, startZ + 7);
+      crearPieza("reina", negras, startX + 3, startZ + 0);
+      crearPieza("rey", negras, startX + 4, startZ + 0);
+    </script>
+
+  </a-scene>
+</body>
+</html>
